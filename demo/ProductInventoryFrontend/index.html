@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Inventory Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <h2>Product<span>Hub</span></h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="#" class="menu-item active">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="#products" class="menu-item">
+                <span>▣</span>
+                Products
+            </a>
+
+            <a href="#productForm" class="menu-item">
+                <span>＋</span>
+                Add Product
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <div class="profile">
+
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your inventory overview.</p>
+                </div>
+
+                <div class="top-right">
+                    <span class="online-dot"></span>
+                    <span>System Online</span>
+                </div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats">
+
+                <div class="stat-card purple">
+
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <span class="stat-icon">▣</span>
+                    </div>
+
+                    <h2 id="totalProducts">0</h2>
+
+                    <p>Products in inventory</p>
+
+                </div>
+
+
+                <div class="stat-card blue">
+
+                    <div class="stat-top">
+                        <span>Total Quantity</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+
+                    <h2 id="totalQuantity">0</h2>
+
+                    <p>Available stock units</p>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-top">
+                        <span>Inventory Value</span>
+                        <span class="stat-icon">₹</span>
+                    </div>
+
+                    <h2 id="totalValue">₹0</h2>
+
+                    <p>Total stock worth</p>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <div class="stat-top">
+                        <span>Available Items</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+
+                    <h2 id="availableProducts">0</h2>
+
+                    <p>Currently available</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Product Form -->
+            <section class="form-section" id="productForm">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2 id="formTitle">Add New Product</h2>
+                        <p>Enter product information below.</p>
+                    </div>
+
+                    <span class="form-badge">
+                        PRODUCT MANAGEMENT
+                    </span>
+
+                </div>
+
+
+                <form id="productFormElement">
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+
+                            <label for="productName">Product Name</label>
+
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Enter product name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="category">Category</label>
+
+                            <input
+                                type="text"
+                                id="category"
+                                placeholder="Example: Electronics"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="brand">Brand</label>
+
+                            <input
+                                type="text"
+                                id="brand"
+                                placeholder="Enter brand name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="price">Price (₹)</label>
+
+                            <input
+                                type="number"
+                                id="price"
+                                placeholder="Enter price"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="quantity">Quantity</label>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                placeholder="Enter quantity"
+                                min="0"
+                                step="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="supplierName">Supplier Name</label>
+
+                            <input
+                                type="text"
+                                id="supplierName"
+                                placeholder="Enter supplier name"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Availability -->
+                    <div class="availability">
+
+                        <input
+                            type="checkbox"
+                            id="availability"
+                            checked
+                        >
+
+                        <label for="availability">
+                            Product is available
+                        </label>
+
+                    </div>
+
+
+                    <!-- Buttons -->
+                    <div class="form-buttons">
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                            id="submitBtn"
+                        >
+                            ＋ Add Product
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            onclick="resetForm()"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Product Inventory Table -->
+            <section class="table-section" id="products">
+
+                <div class="table-heading">
+
+                    <div>
+                        <h2>Product Inventory</h2>
+                        <p>Manage and monitor all your products.</p>
+                    </div>
+
+
+                    <!-- Search -->
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search products..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">PRODUCT</th>
+                                <th scope="col">CATEGORY</th>
+                                <th scope="col">BRAND</th>
+                                <th scope="col">PRICE</th>
+                                <th scope="col">QUANTITY</th>
+                                <th scope="col">SUPPLIER</th>
+                                <th scope="col">STATUS</th>
+                                <th scope="col">ACTIONS</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="productTable">
+
+                            <tr>
+                                <td colspan="9" class="empty-message">
+                                    Loading products...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Table Footer -->
+                <div class="table-footer">
+
+                    <span id="productCount">
+                        Showing 0 products
+                    </span>
+
+                    <button
+                        class="refresh-btn"
+                        type="button"
+                        onclick="loadProducts()"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+                © 2026 ProductHub. Product Inventory Management System.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Toast Message -->
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
