@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediCare - Patient Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>✚ MediCare</h2>
+
+        <p class="side-label">MAIN MENU</p>
+
+        <a href="#" class="active">▦ Dashboard</a>
+        <a href="#patients">♙ Patients</a>
+        <a href="#patientForm">＋ Add Patient</a>
+
+        <div class="sidebar-bottom">
+            <p>Hospital Management</p>
+            <small>Patient Care System</small>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Welcome back! Manage your hospital patients.</p>
+            </div>
+
+            <div class="profile">
+
+                <span>✚</span>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">♙</div>
+
+                <p>Total Patients</p>
+
+                <h2 id="totalPatients">0</h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">✓</div>
+
+                <p>Admitted</p>
+
+                <h2 id="admittedPatients">0</h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">⌛</div>
+
+                <p>Discharged</p>
+
+                <h2 id="dischargedPatients">0</h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">⚕</div>
+
+                <p>Other Status</p>
+
+                <h2 id="otherPatients">0</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- PATIENT FORM -->
+        <section class="form-section" id="patientForm">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2 id="formTitle">Add New Patient</h2>
+                    <p>Enter patient information below</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="reset-btn"
+                    onclick="resetForm()">
+
+                    Clear Form
+
+                </button>
+
+            </div>
+
+
+            <form id="patientFormElement">
+
+                <div class="form-grid">
+
+                    <!-- PATIENT NAME -->
+                    <div class="form-group">
+
+                        <label for="patientName">Patient Name</label>
+
+                        <input
+                            type="text"
+                            id="patientName"
+                            placeholder="Enter patient name"
+                            required>
+
+                    </div>
+
+
+                    <!-- AGE -->
+                    <div class="form-group">
+
+                        <label for="age">Age</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="Enter age"
+                            min="1"
+                            max="120"
+                            required>
+
+                    </div>
+
+
+                    <!-- GENDER -->
+                    <div class="form-group">
+
+                        <label for="gender">Gender</label>
+
+                        <select id="gender" required>
+
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="form-group">
+
+                        <label for="phoneNumber">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phoneNumber"
+                            placeholder="Enter phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
+
+                    </div>
+
+
+                    <!-- DISEASE -->
+                    <div class="form-group">
+
+                        <label for="disease">Disease</label>
+
+                        <input
+                            type="text"
+                            id="disease"
+                            placeholder="Enter disease"
+                            required>
+
+                    </div>
+
+
+                    <!-- DOCTOR -->
+                    <div class="form-group">
+
+                        <label for="doctorName">Doctor Name</label>
+
+                        <input
+                            type="text"
+                            id="doctorName"
+                            placeholder="Enter doctor name"
+                            required>
+
+                    </div>
+
+
+                    <!-- ADMISSION DATE -->
+                    <div class="form-group">
+
+                        <label for="admissionDate">Admission Date</label>
+
+                        <input
+                            type="date"
+                            id="admissionDate"
+                            required>
+
+                    </div>
+
+
+                    <!-- ROOM NUMBER -->
+                    <div class="form-group">
+
+                        <label for="roomNumber">Room Number</label>
+
+                        <input
+                            type="text"
+                            id="roomNumber"
+                            placeholder="Enter room number"
+                            required>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div class="form-group">
+
+                        <label for="patientStatus">Patient Status</label>
+
+                        <select id="patientStatus" required>
+
+                            <option value="">Select Status</option>
+                            <option value="ADMITTED">ADMITTED</option>
+                            <option value="DISCHARGED">DISCHARGED</option>
+                            <option value="UNDER_TREATMENT">
+                                UNDER TREATMENT
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM BUTTON -->
+                <div class="form-buttons">
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                        id="submitBtn">
+
+                        + Add Patient
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PATIENT TABLE -->
+        <section class="table-section" id="patients">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Patient Records</h2>
+                    <p>View and manage all registered patients</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="refresh-btn"
+                    onclick="getPatients()">
+
+                    ↻ Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by patient name, disease or doctor...">
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">ID</th>
+
+                            <th scope="col">Patient Name</th>
+
+                            <th scope="col">Age / Gender</th>
+
+                            <th scope="col">Phone</th>
+
+                            <th scope="col">Disease</th>
+
+                            <th scope="col">Doctor</th>
+
+                            <th scope="col">Room</th>
+
+                            <th scope="col">Status</th>
+
+                            <th scope="col">Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="patientTableBody">
+
+                        <tr>
+                            <td colspan="9">Loading patients...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- TABLE FOOTER -->
+            <p class="table-footer" id="patientCount">
+
+                Showing 0 patients
+
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            © 2026 MediCare Hospital Management System
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
